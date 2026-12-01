@@ -16,5 +16,6 @@ export const SECTIONS = {
 export type SectionId = keyof typeof SECTIONS;
 
 export function goTo(section: SectionId) {
+  if (document.documentElement.classList.contains('scroll-hold') && SECTIONS[section] * innerHeight > scrollY) return; // this screen is still being built
   scrollTo({ top: SECTIONS[section] * innerHeight, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }

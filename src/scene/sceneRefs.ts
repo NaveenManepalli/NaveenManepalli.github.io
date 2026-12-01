@@ -19,6 +19,21 @@ export const WIDGET_LAYOUT: Record<WidgetId, { x: 'left' | 'right' | 'center'; y
   experience: { x: 'right',  y: 'top',    dx: -20,  dy: 362, depth: 0.75 },
 };
 
+/**
+ * Phone layout: only these widgets show, stacked around a taller card. `center` widgets are
+ * centred horizontally on the card; `scale` shrinks a widget to fit narrow screens.
+ * Widgets missing here are hidden on phones.
+ */
+export const MOBILE_WIDGET_LAYOUT: Partial<Record<WidgetId, { x: 'left' | 'center'; y: 'top' | 'bottom'; dx: number; dy: number; depth: number; scale: number }>> = {
+  profile:  { x: 'left',   y: 'top',    dx: -14, dy: -46, depth: 1.2, scale: 0.6 },
+  toast:    { x: 'center', y: 'bottom', dx: 0,   dy: -64, depth: 0.9, scale: 0.78 },
+  keys:     { x: 'center', y: 'bottom', dx: 0,   dy: 16,  depth: 0.8, scale: 0.85 },
+  composer: { x: 'center', y: 'bottom', dx: 0,   dy: 78,  depth: 0.6, scale: 1 },
+};
+
+/** Screens narrower than this use the phone layout. */
+export const MOBILE_MAX_WIDTH = 820;
+
 /** DOM nodes the scroll engine animates directly (outside React renders, for 60fps). */
 export interface SceneRefs {
   stage: HTMLDivElement | null;
@@ -27,6 +42,7 @@ export interface SceneRefs {
   headline: HTMLCanvasElement | null;
   cloud: HTMLCanvasElement | null;
   caption: HTMLDivElement | null;
+  heroAbout: HTMLElement | null;
   scrollHint: HTMLDivElement | null;
   cardText: HTMLDivElement | null;
   widgets: Partial<Record<WidgetId, HTMLElement | null>>;
@@ -34,7 +50,7 @@ export interface SceneRefs {
 
 export const createSceneRefs = (): SceneRefs => ({
   stage: null, glow: null, glow2: null, headline: null, cloud: null,
-  caption: null, scrollHint: null, cardText: null, widgets: {},
+  caption: null, heroAbout: null, scrollHint: null, cardText: null, widgets: {},
 });
 
 export const SceneRefsContext = createContext<SceneRefs | null>(null);

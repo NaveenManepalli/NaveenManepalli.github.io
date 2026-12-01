@@ -27,8 +27,21 @@ export const mailto = (subject?: string) =>
 
 export const hero = {
   headline: "HELLO I'M NAVEEN",
+  /** shown on phones: two lines so the letters can be bigger */
+  headlineMobile: "HELLO\nI'M NAVEEN",
   lines: ['Naveen is the engineer', 'who ships the whole product.'],
   muted: 'He asks before he builds.',
+};
+
+/** "Background & Philosophy" block on the first screen, right of the face. **bold** works here. */
+export const about = {
+  eyebrow: 'Engineer profile',
+  title: 'Background & Philosophy',
+  paragraphs: [
+    "I'm **Naveen B**, a full stack engineer in Chennai with a degree in **AI & Data Science**. I started on a computer-vision inspection pipeline at Capgemini, built **LLM hiring pipelines** at Agentio.ai, and now ship production systems as a freelance consultant for CUBE and TravelKeet.",
+    'I like the unglamorous parts that decide whether software survives real users: sync that works with **no signal**, row locks that stop **double bookings**, webhooks verified in constant time, and agents with **a human in the loop**.',
+  ],
+  quote: "I build systems that keep working when the network, the user or the model doesn't.",
 };
 
 export const cardIntro = { chip: 'Naveen OS', line: 'Everything I build,', muted: 'in one quiet place.' };

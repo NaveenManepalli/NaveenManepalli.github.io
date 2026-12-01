@@ -4,6 +4,8 @@ import { prefersReducedMotion } from '../../lib/math';
 
 interface Props {
   text: string;
+  /** optional version for phones (under 600px wide), e.g. split over two lines with "\n" */
+  mobileText?: string;
   id?: string;
   /** css width the text should fill, given the viewport width */
   width: (vw: number) => number;
@@ -17,7 +19,7 @@ const DEFAULT_STOPS: [number, string][] = [[0, '#f4f4f6'], [1, '#a3a3ab']];
 
 /** Big headline drawn on a canvas so it fills the width exactly and can scramble in. */
 export const TextCanvas = forwardRef<HTMLCanvasElement, Props>(function TextCanvas(
-  { text, id, width, stops = DEFAULT_STOPS, scramble = false },
+  { text, mobileText, id, width, stops = DEFAULT_STOPS, scramble = false },
   forwarded,
 ) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -26,24 +28,27 @@ export const TextCanvas = forwardRef<HTMLCanvasElement, Props>(function TextCanv
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    let shown = text, timer: ReturnType<typeof setTimeout> | undefined, alive = true;
+    const current = () => (mobileText && innerWidth < 600 ? mobileText : text);
+    let shown = current(), scrambling = false, timer: ReturnType<typeof setTimeout> | undefined, alive = true;
     const draw = () => drawText(canvas, shown, width(innerWidth), stops);
+    const onResize = () => { if (!scrambling) shown = current(); draw(); };
     draw();
-    addEventListener('resize', draw);
+    addEventListener('resize', onResize);
 
     document.fonts?.ready.then(() => {
       if (!alive) return;
       draw();
       if (!scramble || prefersReducedMotion()) return;
-      const t0 = performance.now();
+      const t0 = performance.now(), target = current();
+      scrambling = true;
       const step = () => {
         const p = (performance.now() - t0) / 1300;
-        shown = [...text]
-          .map((ch, i) => (ch === ' ' || ch === "'" || p * text.length > i + 2 ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
+        shown = [...target]
+          .map((ch, i) => (/[\s']/.test(ch) || p * target.length > i + 2 ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0]))
           .join('');
         draw();
         if (p < 1.25) timer = setTimeout(step, 55);
-        else { shown = text; draw(); }
+        else { scrambling = false; shown = current(); draw(); }
       };
       step();
     });
@@ -51,9 +56,9 @@ export const TextCanvas = forwardRef<HTMLCanvasElement, Props>(function TextCanv
     return () => {
       alive = false;
       clearTimeout(timer);
-      removeEventListener('resize', draw);
+      removeEventListener('resize', onResize);
     };
-  }, [text, width, stops, scramble]);
+  }, [text, mobileText, width, stops, scramble]);
 
-  return <canvas ref={ref} id={id} aria-label={text} role="img" />;
+  return <canvas ref={ref} id={id} data-reveal="box" aria-label={text.replace(/\n/g, ' ')} role="img" />;
 });

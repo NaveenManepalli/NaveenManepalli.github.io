@@ -5,7 +5,7 @@ export const Kbd = ({ children }: { children: ReactNode }) => <span className="k
 
 /** Rounded label with a pulsing filament dot. */
 export const Chip = ({ children }: { children: ReactNode }) => (
-  <span className="chip">
+  <span className="chip" data-reveal="type">
     <span className="dot" />
     {children}
   </span>
@@ -23,7 +23,7 @@ export function Timeline({ items }: { items: { title: string; meta: string; note
   return (
     <ul className="tl">
       {items.map((it) => (
-        <li key={it.title} className={it.current ? 'now' : undefined}>
+        <li key={it.title} className={it.current ? 'now' : undefined} data-reveal="type">
           <div>
             <b>{it.title}</b>
             <span>{it.meta}</span>

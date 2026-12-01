@@ -4,13 +4,14 @@ import { RichText } from '../../lib/richText';
 import { goTo, type SectionId } from '../../lib/scroll';
 import { ExtLink, Kbd, Timeline } from '../ui/Bits';
 import { Panel, PanelHeader } from '../ui/Panel';
+import { SectionLabel } from '../ui/SectionLabel';
 
 const TABS: [string, SectionId][] = [['Projects', 'work'], ['Experience', 'experience'], ['Stack', 'stack'], ['Contact', 'contact']];
 
 function Tabs() {
   const jump = (id: SectionId) => (e: MouseEvent) => { e.preventDefault(); goTo(id); };
   return (
-    <Panel card={false} className="tabs">
+    <Panel card={false} className="tabs" reveal="type">
       {TABS.map(([label, id]) => <a key={label} href={`#${id}`} onClick={jump(id)}>{label}</a>)}
     </Panel>
   );
@@ -35,7 +36,8 @@ export function ShippedChart() {
 
   return (
     <Panel>
-      <PanelHeader title="Shipped">
+      <div className="ph">
+        Shipped
         <div className="seg">
           {(Object.keys(shippedChart.metrics) as Metric[]).map((key) => (
             <button key={key} className={key === metric ? 'on' : undefined} onClick={() => setMetric(key)}>
@@ -43,7 +45,7 @@ export function ShippedChart() {
             </button>
           ))}
         </div>
-      </PanelHeader>
+      </div>
       <div className="chart">
         {m.values.map((v, i) => (
           <div key={i} className={`b${i === last ? ' now' : ''}`}>
@@ -64,12 +66,12 @@ export function WhereIWork() {
     <Panel>
       <PanelHeader title="Where I work" tag="Remote-first · Onsite" />
       <div className="meter split" />
-      <div className="legend">
+      <div className="legend" data-reveal="type">
         <span>Remote-first</span>
         <span className="lime">Open to onsite &amp; relocation</span>
         <span className="off">{profile.location} · overlaps US/EU</span>
       </div>
-      <div className="btns">
+      <div className="btns" data-reveal="type">
         <ExtLink href={profile.links.resume}>Résumé <Kbd>R</Kbd></ExtLink>
         <a href={mailto()}>Email <Kbd>E</Kbd></a>
       </div>
@@ -81,9 +83,9 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Panel as="article" className="proj">
       <PanelHeader title={project.name} tag={project.tag} />
-      <p className="who">{project.who}</p>
-      <p><RichText text={project.body} /></p>
-      <div className="stats">
+      <p className="who" data-reveal="type">{project.who}</p>
+      <p data-reveal="type"><RichText text={project.body} /></p>
+      <div className="stats" data-reveal="type">
         {project.stats.map((s) => (
           <div key={s.label} className={s.highlight ? 'now' : undefined}>
             <b>{s.value}</b><span>{s.label}</span>
@@ -107,6 +109,7 @@ export function ExperiencePanel() {
 export function WorkSection() {
   return (
     <section className="col" id="work">
+      <SectionLabel n={2} name="WORK" />
       <Tabs />
       <ShippedChart />
       <WhereIWork />

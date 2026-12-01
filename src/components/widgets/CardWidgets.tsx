@@ -13,7 +13,7 @@ function yearsSince(year: number, month: number) {
 
 export function ProfileTile() {
   return (
-    <FloatingWidget id="profile" className="tile">
+    <FloatingWidget id="profile" className="tile" reveal="box">
       <div className="img" style={{ backgroundImage: `url(${profile.photo.thumb})` }} />
       <div className="lbl stacked">{profile.name}<b>{profile.title}</b></div>
     </FloatingWidget>
@@ -22,7 +22,7 @@ export function ProfileTile() {
 
 export function ClientsTile() {
   return (
-    <FloatingWidget id="clients" className="tile">
+    <FloatingWidget id="clients" className="tile" reveal="box">
       <div className="img" />
       <div className="lbl">Clients<b>2</b></div>
     </FloatingWidget>
@@ -51,7 +51,7 @@ const MINI_BARS = [30, 62, 100, 59, 100];
 
 export function EndpointsMini() {
   return (
-    <FloatingWidget id="chart" className="mini">
+    <FloatingWidget id="chart" className="mini" reveal="box">
       <div className="hd">Endpoints shipped<b>770+</b></div>
       <div className="bars">
         {MINI_BARS.map((h, i) => (
@@ -64,7 +64,7 @@ export function EndpointsMini() {
 
 export function StatusToast({ text, flash }: { text: string; flash: number }) {
   return (
-    <FloatingWidget id="toast" className="pill">
+    <FloatingWidget id="toast" className="pill" reveal="box">
       <span className="ok">✓</span>
       <span key={flash} className={flash ? 'flash' : undefined}>{text}</span>
     </FloatingWidget>
@@ -73,7 +73,7 @@ export function StatusToast({ text, flash }: { text: string; flash: number }) {
 
 export function Composer({ typed }: { typed: string }) {
   return (
-    <FloatingWidget id="composer">
+    <FloatingWidget id="composer" reveal="box">
       <div className="typed">{typed}</div>
       <div className="row">
         <span>+</span><span>Java</span><span>React</span><span>AI</span>

@@ -16,7 +16,7 @@ export function Stage() {
       <div id="stage" ref={(el) => { refs.stage = el; }}>
         <div id="glow" ref={(el) => { refs.glow = el; }} />
         <div id="glow2" ref={(el) => { refs.glow2 = el; }} />
-        <TextCanvas id="headline" ref={(el) => { refs.headline = el; }} text={hero.headline} width={headlineWidth} scramble />
+        <TextCanvas id="headline" ref={(el) => { refs.headline = el; }} text={hero.headline} mobileText={hero.headlineMobile} width={headlineWidth} scramble />
         <canvas id="cloud" ref={(el) => { refs.cloud = el; }} aria-hidden="true" />
       </div>
     </>
